@@ -3,7 +3,6 @@ const portfolio = {
   name: "Lovkush Kumar",
   initials: "LK",
   email: "kashyapkush526@gmail.com",
-  phone: "9006168845",
   intro: "I build full stack web applications, connecting thoughtful interfaces with APIs and databases.",
   roles: ["Full Stack Developer", "Frontend Developer", "Backend Developer"],
   // Review these example skills and keep the ones you use.

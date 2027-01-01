@@ -11,10 +11,6 @@ if (portfolio.email) {
   $("#contactEmail").href = "mailto:" + portfolio.email;
   $("#contactEmail").textContent = portfolio.email;
 }
-if (portfolio.phone) {
-  $("#contactPhone").href = "tel:" + portfolio.phone;
-  $("#contactPhone").textContent = portfolio.phone;
-}
 
 $("#firstName").textContent = portfolio.name.split(" ")[0];
 $("#wordmark").replaceChildren(document.createTextNode(portfolio.initials), el("span", "", "."));
