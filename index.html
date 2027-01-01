@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eae5df">
+<title>Lovkush Kumar | Full Stack Developer</title>
+<link rel="stylesheet" href="styles.css?v=20270101-7">
+<style>
+#stepNext{background:#292b2e;color:#f6f1e9;opacity:1;cursor:pointer}
+#stepNext .round-arrow{background:#e9e3d9;color:#27292c}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-wrap">
+    <a href="#home" class="wordmark" id="wordmark" aria-label="Go to homepage">LK<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#skills">My stack</a><a href="#story">My story</a><a href="#contact">Contact</a><button class="mobile-theme" id="mobileTheme" type="button">Toggle theme</button>
+    </nav>
+    <div class="clock"><span>Local time</span> <strong id="localTime"></strong><i></i><span id="localDate"></span></div>
+  </div>
+</header>
+<button class="light-pull" id="themeToggle" aria-label="Switch to dark theme" title="Toggle theme"><span class="cord"></span><span class="pull-cap"></span><span class="pull-handle"></span></button>
+<main>
+  <section data-home-section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="kicker"><span class="dot"></span> Independent developer</div>
+        <h1>Hi, I’m <span id="firstName">Lovkush</span>.</h1>
+        <p class="role-lead">I am a</p>
+        <div class="notepad" aria-label="Development roles">
+          <div class="rings" aria-hidden="true"></div>
+          <div class="note-face"><span id="roleText">Full Stack Developer</span><small id="roleCount">01 / 03</small></div>
+        </div>
+        <div class="hero-buttons">
+          <button class="pill primary" data-inquiry>Hire me <span class="round-arrow">↗</span></button>
+          <a class="pill secondary" href="#skills">See my work <span>↓</span></a>
+        </div>
+      </div>
+      <div class="portrait-stage">
+        <button class="portrait-button" id="portraitToggle" aria-label="Toggle portrait colour" aria-pressed="false">
+          <img id="portrait" src="portrait-cutout.png" alt="Portrait of Lovkush Kumar">
+        </button>
+        <button class="ability-button" id="abilityOpen">My ability card <span>↗</span></button>
+      </div>
+    </div>
+    <div class="hero-foot"><span><b class="dot"></b> Available for work</span><span>Remote first</span><a href="#skills">Scroll to explore ↓</a></div>
+  </section>
+
+  <section data-home-section class="doors-section" id="skills">
+    <div class="section-intro"><div class="kicker"><span class="dot"></span> My stack</div><h2>Magic happens behind the doors.</h2><p>Hover to preview a skill. Select a door to explore.</p></div>
+    <div class="door-scene" id="doorScene">
+      <div class="door-panel" id="doorPanel" hidden>
+        <div class="kicker" id="doorIndex"></div><h3 id="doorTitle"></h3><p id="doorDescription"></p><ul id="doorTools"></ul>
+      </div>
+      <div class="door-row" id="doorRow"></div>
+    </div>
+  </section>
+
+  <section data-home-section class="story-section" id="story">
+    <div class="story-inner content-width">
+      <div class="story-heading"><div class="kicker"><span class="dot"></span> My story</div><h2>My journey so far.</h2><p class="story-intro" id="intro"></p><div class="story-year" id="storyYear"></div><div class="story-progress"><span id="storyCount"></span><i><b id="storyBar"></b></i></div></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <section data-home-section class="contact-section" id="contact">
+    <div class="content-width">
+      <div class="kicker"><span class="dot"></span> Available for projects</div>
+      <h2>Need something built?<br><em>Let’s make it happen.</em></h2>
+      <p>Have a web application in mind? Tell me about your project.</p>
+      <div class="hero-buttons"><button class="pill light" data-inquiry>Hire me <span class="round-arrow">↗</span></button><a class="pill secondary" href="#skills">See my work</a></div>
+      <div class="contact-links"><a id="contactEmail"></a><a id="contactPhone"></a></div>
+    </div>
+  </section>
+  <section id="skillPage" class="skill-page content-width" hidden>
+    <button class="pill secondary return-door" id="returnDoor" type="button">← Back to doors</button>
+    <div class="skill-page-layout">
+      <div>
+        <div class="kicker"><span class="dot"></span> <span id="skillPageIndex"></span></div>
+        <h2 id="skillPageTitle"></h2>
+        <p id="skillPageDescription"></p>
+        <div id="skillPageTools" class="chips"></div>
+      </div>
+      <div class="skill-page-door" id="skillPageDoor" aria-hidden="true"></div>
+    </div>
+    <div class="skill-projects">
+      <div class="kicker"><span class="dot"></span> Selected work</div>
+      <h3>Related projects</h3>
+      <div id="skillProjectList"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer content-width"><span id="copyright"></span><a href="#home">Back to top ↑</a></footer>
+
+<dialog id="abilityDialog" class="modal">
+  <button class="modal-close" aria-label="Close ability card">×</button>
+  <div class="ability-card" id="abilityCard"><div class="kicker">Developer profile</div><div class="ability-monogram">LK<span>.</span></div><h2 id="abilityName"></h2><p>Full Stack Developer</p><div id="abilitySkills" class="chips"></div><div id="abilityBack" hidden><h3>Development stack</h3><div id="abilityTools"></div></div></div>
+  <button class="pill secondary flip-button" id="flipCard" type="button">Flip card ↻</button>
+</dialog>
+<dialog id="inquiryDialog" class="modal inquiry-modal">
+  <button class="modal-close" aria-label="Close inquiry">×</button>
+  <div class="kicker"><span class="dot"></span> Project inquiry</div>
+  <h2>Tell me what you need.</h2>
+  <div class="step-status"><span id="stepCount"></span><div><i id="stepBar"></i></div></div>
+  <form id="inquiryForm">
+    <div id="stepContent"></div>
+    <p id="inquiryStatus" role="status"></p>
+    <div class="modal-actions"><button type="button" class="plain" id="stepBack">Back</button><button type="submit" class="pill primary" id="stepNext" aria-disabled="false">Next <span class="round-arrow">→</span></button></div>
+  </form>
+</dialog>
+<div class="door-transition" id="doorTransition" hidden aria-hidden="true">
+  <div class="transition-portal" id="transitionPortal">
+    <div class="door-frame"><div class="door-leaf"><span class="door-plaque" id="transitionLabel"></span><span class="door-knob"></span><span class="door-key"></span></div></div>
+  </div>
+</div>
+<script src="content.js?v=20270101-6"></script><script src="portfolio-app.js?v=20270101-6"></script>
+</body>
+</html>
